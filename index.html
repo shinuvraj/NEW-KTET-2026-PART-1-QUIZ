@@ -1,0 +1,252 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+#app{padding:0.75rem;font-family:var(--font-sans);width: 100%;max-width:420px;margin: 0 auto}
+.top-bar{background:#534AB7;border-radius:12px;padding:10px 14px;margin-bottom:10px;color:#fff}
+.top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.quiz-title{font-size:13px;font-weight:500;color:#CECBF6}
+.q-badge{background:#7F77DD;color:#EEEDFE;font-size:11px;padding:3px 8px;border-radius:20px}
+.timer-pill{display:flex;align-items:center;gap:5px;background:#3C3489;border-radius:20px;padding:5px 12px}
+.timer-txt{font-size:20px;font-weight:500;color:#fff;font-variant-numeric:tabular-nums;min-width:42px}
+.timer-txt.red{color:#F09595}
+.prog-wrap{height:6px;background:#3C3489;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:#9FE1CB;border-radius:3px;transition:width 0.3s}
+.q-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:14px;margin-bottom:10px}
+.q-num{font-size:11px;color:#534AB7;font-weight:500;margin-bottom:6px;background:#EEEDFE;display:inline-block;padding:2px 8px;border-radius:20px}
+.q-text{font-size:14px;font-weight:500;color:var(--color-text-primary);line-height:1.55}
+.opts{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:10px;cursor:pointer;border:1.5px solid var(--color-border-tertiary);background:var(--color-background-primary);transition:all 0.18s}
+.opt-key{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;margin-top:1px}
+.opt-key.A{background:#E6F1FB;color:#0C447C}
+.opt-key.B{background:#FAEEDA;color:#633806}
+.opt-key.C{background:#FBEAF0;color:#72243E}
+.opt-key.D{background:#EAF3DE;color:#27500A}
+.opt-txt{font-size:13px;color:var(--color-text-primary);line-height:1.45}
+.opt.unanswered:hover{border-color:#AFA9EC;background:#EEEDFE}
+.opt.selected-neutral{border-color:#7F77DD;background:#EEEDFE}
+.opt.selected-neutral .opt-key{background:#534AB7;color:#EEEDFE}
+.opt.correct-ans{border-color:#1D9E75;background:#EAF3DE;pointer-events:none}
+.opt.correct-ans .opt-key{background:#1D9E75;color:#EAF3DE}
+.opt.correct-ans .opt-txt{color:#085041}
+.opt.wrong-ans{border-color:#E24B4A;background:#FCEBEB;pointer-events:none}
+.opt.wrong-ans .opt-key{background:#E24B4A;color:#FCEBEB}
+.opt.wrong-ans .opt-txt{color:#791F1F}
+.opt.neutral-locked{pointer-events:none;opacity:0.6}
+.exp-box{border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:12px;line-height:1.55}
+.exp-box.correct{background:#EAF3DE;border:1px solid #5DCAA5;color:#085041}
+.exp-box.wrong{background:#FCEBEB;border:1px solid #F09595;color:#791F1F}
+.exp-label{font-weight:500;margin-bottom:4px;display:flex;align-items:center;gap:5px}
+.nav{display:flex;gap:8px}
+.btn{flex:1;padding:10px;border-radius:10px;border:none;font-size:13px;font-weight:500;cursor:pointer}
+.btn-next{background:#534AB7;color:#fff}
+.btn-back{background:var(--color-background-secondary);color:var(--color-text-primary);border:0.5px solid var(--color-border-secondary)}
+.btn-submit{background:#1D9E75;color:#fff;width:100%}
+.result-top{background:#534AB7;border-radius:12px;padding:18px 14px;text-align:center;margin-bottom:12px;color:#fff}
+.score-ring{width:80px;height:80px;border-radius:50%;border:4px solid #9FE1CB;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 10px}
+.score-big{font-size:26px;font-weight:500;color:#fff}
+.score-sub{font-size:11px;color:#CECBF6}
+.result-label{font-size:15px;font-weight:500;color:#fff;margin-bottom:2px}
+.result-sub{font-size:12px;color:#CECBF6}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat-c{border-radius:10px;padding:10px 8px;text-align:center}
+.stat-c.green{background:#EAF3DE}
+.stat-c.red{background:#FCEBEB}
+.stat-c.gray{background:var(--color-background-secondary)}
+.stat-n{font-size:22px;font-weight:500}
+.stat-c.green .stat-n{color:#1D9E75}
+.stat-c.red .stat-n{color:#E24B4A}
+.stat-c.gray .stat-n{color:var(--color-text-secondary)}
+.stat-l{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.review-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px;padding-left:2px}
+.r-card{border-radius:10px;border:0.5px solid var(--color-border-tertiary);padding:12px;margin-bottom:8px;background:var(--color-background-primary)}
+.r-card.rc{border-left:3px solid #1D9E75;border-radius:0 10px 10px 0}
+.r-card.rw{border-left:3px solid #E24B4A;border-radius:0 10px 10px 0}
+.r-card.rs{border-left:3px solid #888780;border-radius:0 10px 10px 0}
+.r-head{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.r-badge{font-size:10px;font-weight:500;padding:2px 7px;border-radius:20px}
+.r-badge.rc{background:#EAF3DE;color:#27500A}
+.r-badge.rw{background:#FCEBEB;color:#791F1F}
+.r-badge.rs{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.r-qnum{font-size:11px;color:var(--color-text-secondary)}
+.r-qtxt{font-size:12px;font-weight:500;color:var(--color-text-primary);line-height:1.45;margin-bottom:6px}
+.r-ans{font-size:11px;padding:4px 8px;border-radius:6px;margin-bottom:3px}
+.r-ans.correct{background:#EAF3DE;color:#085041}
+.r-ans.wrong{background:#FCEBEB;color:#791F1F}
+.r-exp{font-size:11px;color:var(--color-text-secondary);line-height:1.5;border-top:0.5px solid var(--color-border-tertiary);padding-top:6px;margin-top:4px}
+.restart-btn{width:100%;padding:12px;background:#534AB7;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;margin-top:4px}
+.timeout-note{font-size:12px;color:#E24B4A;text-align:center;margin-bottom:8px;background:#FCEBEB;padding:6px 10px;border-radius:8px}
+</style>
+
+<div id="app">
+<h2 class="sr-only">GURU PLUS K-TET June 2026 </h2>
+<div id="view"></div>
+</div>
+
+<script>
+const Q=[
+{q:"In operant conditioning, punishment is:",o:["Consequences that increase behaviour","Neutral in nature","Known as negative reinforcement","Consequences that decrease behaviour"],a:3,e:"Punishment decreases the likelihood of a behaviour. Negative reinforcement increases behaviour by removing an aversive stimulus — opposite of punishment."},
+{q:"'Raju perceives an incomplete triangle as completed.' Select the law of perception:",o:["Law of Continuity","Law of Proximity","Law of Similarity","Law of Closure"],a:3,e:"The Law of Closure says we mentally complete incomplete figures. Raju fills the gap to see a whole triangle."},
+{q:"Describing an ambiguous stimulus in personality assessment is known as:",o:["Performance test","Rating scale","Projective tests","WAIS"],a:2,e:"Projective tests (e.g., Rorschach, TAT) present ambiguous stimuli to reveal hidden personality traits and unconscious thoughts."},
+{q:"Redirecting unacceptable impulses into socially acceptable actions is:",o:["Projection","Sublimation","Displacement","Regression"],a:1,e:"Sublimation channels socially unacceptable drives into constructive activities like art or sports."},
+{q:"Key factor for developing IEP for physically challenged students:",o:["Preferences of Teachers","Standardized test results","Input from Teachers and Students","Based on previous results"],a:2,e:"IEP is developed collaboratively using input from teachers, parents, and students, centring on the student's unique needs and goals."},
+{q:"Educational strategy providing advanced learning for gifted students:",o:["Enrichment programmes","Compensatory programmes","Acceleration programmes","Remediation programmes"],a:2,e:"Acceleration programmes allow gifted students to progress faster — through grade skipping, advanced placement, or early entry."},
+{q:"Approximate duration of short-term memory:",o:["One to Two Minutes","Two to Five Minutes","Below One Second","Fifteen to Thirty Seconds"],a:3,e:"Short-term memory holds information for roughly 15–30 seconds without active rehearsal. Below 1 second is sensory memory."},
+{q:"Which of the following can harm group dynamics?",o:["Open communication","Expectations of group members","Competition among group members","Self-esteem of group members"],a:2,e:"Unhealthy competition creates conflict, reduces trust, and disrupts cooperation within a group."},
+{q:"'What a test intends to measure' is known as:",o:["Reliability","Validity","Objectivity","Subjectivity"],a:1,e:"Validity = does the test measure what it claims to measure? Reliability = consistency of results over time."},
+{q:"The concept of divergent thinking was proposed by:",o:["Howard Gardner","Alfred Binet","J.P. Guilford","E.L. Thorndike"],a:2,e:"J.P. Guilford introduced divergent thinking in his Structure of Intellect model, contrasting it with convergent thinking."},
+{q:"Old learning interfering with recall of new information is:",o:["Proactive interference","Retroactive interference","Amnesia","Dementia"],a:0,e:"Proactive interference: old memories disrupt new ones. Retroactive: new learning disrupts old memories."},
+{q:"Minimum disability % to be eligible under PWD Act:",o:["30%","40%","50%","60%"],a:1,e:"The PWD Act requires at least 40% disability for eligibility for benefits and reservations."},
+{q:"Best technique for collaborative problem solving:",o:["Brainstorming","Role plays","Group discussions","Silent reflection"],a:2,e:"Group discussions enable active sharing, critical thinking, and co-construction of solutions among all members."},
+{q:"Shibu solves new problems without prior knowledge — Cattell calls this:",o:["Fluid intelligence","Crystal intelligence","Spatial intelligence","Existential intelligence"],a:0,e:"Fluid intelligence (Cattell) is the ability to reason and solve novel problems independent of acquired knowledge."},
+{q:"Primary duty of ego defense mechanisms:",o:["To make excuses","To keep away from society","To protect one's own self","To avoid responsibilities"],a:2,e:"Freud described defense mechanisms as protecting the ego from anxiety arising from id–superego conflicts."},
+{q:"Primary purpose of Catherine Bridges Chart:",o:["To monitor physical growth","To evaluate emotional intelligence","To map personal development and growth","To measure social adjustment"],a:2,e:"Bridges' chart maps personal/emotional developmental milestones in children."},
+{q:"Meenu recalls a bicycle accident from 10 years ago. This is:",o:["Procedural Memory","Semantic Memory","Episodic Memory","Explicit Memory"],a:2,e:"Episodic memory stores personal experiences tied to specific times and places — like Meenu's accident memory."},
+{q:"Brain part primarily responsible for processing visual information:",o:["Frontal Lobe","Temporal Lobe","Occipital Lobe","Parietal Lobe"],a:2,e:"The occipital lobe at the back of the brain is the primary visual processing centre."},
+{q:"Piaget describes 'egocentrism' as:",o:["Ability to see others' perspective","Inability to differentiate own and others' perspectives","Understanding of social rules","Ability to think logically"],a:1,e:"Piaget's egocentrism = a child assumes everyone sees the world as they do (preoperational stage)."},
+{q:"Match: Activity centered–Null–Hidden–Spiral Curriculum with theorists:",o:["(a)-(iii),(b)-(iv),(c)-(i),(d)-(ii)","(a)-(iii),(b)-(i),(c)-(ii),(d)-(iv)","(a)-(ii),(b)-(i),(c)-(iv),(d)-(iii)","(a)-(iii),(b)-(i),(c)-(iv),(d)-(ii)"],a:3,e:"Activity centered–John Dewey; Null–Eisner; Hidden–Philip Jackson; Spiral–Bruner → (a)-(iii),(b)-(i),(c)-(iv),(d)-(ii) = Answer D."},
+{q:"'Poverty of stimulus' was put forward by:",o:["Skinner","Vygotsky","Tolman","Chomsky"],a:3,e:"Chomsky's 'poverty of stimulus' argues children acquire language despite limited input, supporting the nativist theory of inborn grammar."},
+{q:"Which is NOT a characteristic of case study?",o:["Utilizes qualitative data","Focused on specific content","Detailed contextual analysis","Highly objective method"],a:3,e:"Case studies are qualitative and contextual by nature — they are inherently interpretive, NOT highly objective."},
+{q:"Techniques that foster creativity — (1)Role Playing (2)Brainstorming (3)Synetics (4)Mind mapping:",o:["(2),(3) and (4) correct","(1),(2) and (4) correct","(1),(2) and (3) correct","All are correct"],a:3,e:"All four techniques foster creativity — Role Playing, Brainstorming, Synectics, and Mind Mapping are all recognised methods."},
+{q:"Learning disability is best identified by:",o:["Standardized achievement tests","IQ tests","Attitude tests","Nonverbal aptitude tests"],a:0,e:"Standardized achievement tests reveal discrepancies between potential and academic performance — key to identifying learning disabilities."},
+{q:"Odd one among Thorndike's laws:",o:["Law of use","Law of response by analogy","Law of associative shifting","Law of proximity"],a:3,e:"Laws of use, analogy, and associative shifting are Thorndike's secondary laws. Law of proximity belongs to Gestalt perception theory."},
+{q:"Odd one out among learning-related terms:",o:["Dyslexia","Dysgraphia","Dementia","Dyscalculia"],a:2,e:"Dyslexia, Dysgraphia, Dyscalculia are specific learning disabilities. Dementia is a neurological decline disorder — not a learning disability."},
+{q:"Most suitable intervention for under-achievement:",o:["Increased homework","Ignoring the issue","Offering additional resources","Mentoring and supporting"],a:3,e:"Mentoring and supporting addresses the motivational, emotional, and academic needs of underachievers holistically."},
+{q:"'Cocktail Party Effect' is related with:",o:["Memory","Perception","Imagination","Attention"],a:3,e:"The Cocktail Party Effect demonstrates selective attention — focusing on one voice in a noisy environment."},
+{q:"Forming a word from initial letters of North Eastern States for memorisation is:",o:["Mnemonics","Acronyms","Acrostics","Rhyming"],a:1,e:"An acronym is a word formed from initial letters of a series of words. This is a specific mnemonic technique."},
+{q:"Most appropriate statement about learning disability:",o:["(1) and (4) correct","(1),(2) and (4) correct","(2) and (3) correct","Only (4) correct"],a:3,e:"Learning disability is primarily psychological and physiological, closely tied to language processing — only statement (4) is correct."},
+{q:"Match: Concept Attainment–Inquiry Training–ADDIE–Advanced Organizer:",o:["(a)-(iii),(b)-(iv),(c)-(ii),(d)-(i)","(a)-(iv),(b)-(iii),(c)-(ii),(d)-(i)","(a)-(iv),(b)-(iii),(c)-(i),(d)-(ii)","(a)-(iii),(b)-(i),(c)-(ii),(d)-(iv)"],a:1,e:"Concept Attainment–Bruner; Inquiry Training–Suchman; ADDIE–Florida State Univ.; Advanced Organizer–David Ausubel → Answer B."},
+{q:"Article in Constitution for free education for children aged 6–14:",o:["20-A","21-A","22-A","23-A"],a:1,e:"Article 21-A (86th Amendment, 2002) makes free and compulsory education a Fundamental Right for children aged 6–14."},
+{q:"Operant conditioning is:",o:["A technique of S-R Connection","Learning through insight only","Behaviour controlled by consequences","Learning through observation"],a:2,e:"Skinner's operant conditioning: behaviour is shaped by consequences — reinforcement increases it, punishment decreases it."},
+{q:"Device/software improving functional capabilities of disabled individuals:",o:["Disability Aid","Assistive Technology","Learning Aid","Optical character recognition"],a:1,e:"Assistive Technology includes any device or software that helps people with disabilities perform tasks."},
+{q:"Match: Socially disadvantaged–Culturally deprived–Under achiever–(d):",o:["(a)-(iii),(b)-(i),(c)-(ii),(d)-(iv)","(a)-(iv),(b)-(iii),(c)-(ii),(d)-(i)","(a)-(iv),(b)-(iii),(c)-(i),(d)-(ii)","(a)-(iv),(b)-(iii),(c)-(i),(d)-(ii)"],a:1,e:"Socially disadvantaged–below 18/violates law; Culturally deprived–low income families; Under achiever–fails predicted level → (a)-(iv),(b)-(iii),(c)-(ii),(d)-(i) = Answer B."},
+{q:"Virtue developed during Intimacy vs Isolation stage:",o:["Wisdom","Hope","Love","Integrity"],a:2,e:"Erikson: the virtue of Love emerges when the Intimacy vs Isolation crisis (young adulthood) is resolved successfully."},
+{q:"Human Rights Day is celebrated on:",o:["October 10","November 10","December 10","January 10"],a:2,e:"December 10 — anniversary of UN adoption of the Universal Declaration of Human Rights (1948)."},
+{q:"Odd one out among personality tests:",o:["16 PF Test","TAT Test","Word Association Test","Rorschach Ink Blot Test"],a:0,e:"TAT, Word Association, and Rorschach are all projective tests. 16 PF is an objective structured personality inventory."},
+{q:"Achievements to be acquired at each developmental stage are called:",o:["Developmental Delays","Developmental Hazards","Developmental Tasks","Developmental Issues"],a:2,e:"Developmental Tasks (Havighurst) are the skills and attitudes individuals must acquire at each developmental stage."},
+{q:"'Achieving personal potential and growth' — Maslow's need:",o:["Self Esteem Need","Self-actualization Need","Love and belongingness Need","Self-exploration Need"],a:1,e:"Self-actualization — the peak of Maslow's hierarchy — represents realising one's full potential and achieving personal growth."}
+];
+
+const KEYS=['A','B','C','D'];
+const KEYCLS=['A','B','C','D'];
+let cur=0,ans=new Array(Q.length).fill(-1),answered=new Array(Q.length).fill(false),tLeft=60,tmr=null;
+
+function startTimer(){
+  clearInterval(tmr);tLeft=60;updTimer();
+  tmr=setInterval(()=>{tLeft--;updTimer();if(tLeft<=0){clearInterval(tmr);autoAdv();}},1000);
+}
+function updTimer(){
+  const el=document.getElementById('tmr');if(!el)return;
+  const m=Math.floor(tLeft/60),s=tLeft%60;
+  el.textContent=m+':'+(s<10?'0':'')+s;
+  el.className='timer-txt'+(tLeft<=15?' red':'');
+}
+function autoAdv(){if(cur<Q.length-1){cur++;render();}else showResults();}
+
+function render(){
+  startTimer();
+  const q=Q[cur],pct=Math.round(((cur)/Q.length)*100);
+  const isAnswered=answered[cur];
+  const ua=ans[cur];
+  let optsHtml=q.o.map((o,i)=>{
+    let cls='opt';
+    if(isAnswered){
+      if(i===q.a)cls+=' correct-ans';
+      else if(i===ua)cls+=' wrong-ans';
+      else cls+=' neutral-locked';
+    } else {
+      cls+=' unanswered';
+    }
+    return `<div class="${cls}" onclick="pick(${i})">
+      <span class="opt-key ${KEYCLS[i]}">${KEYS[i]}</span>
+      <span class="opt-txt">${o}</span>
+    </div>`;
+  }).join('');
+
+  let expHtml='';
+  if(isAnswered){
+    const correct=ua===q.a;
+    const cls=correct?'correct':'wrong';
+    const icon=correct?'check':'x';
+    expHtml=`<div class="exp-box ${cls}"><div class="exp-label"><i class="ti ti-${icon}-circle" aria-hidden="true" style="font-size:15px"></i>${correct?'Correct!':'Incorrect — See explanation'}</div>${q.e}</div>`;
+  }
+
+  const isLast=cur===Q.length-1;
+  const navHtml=`<div class="nav">
+    ${cur>0?`<button class="btn btn-back" onclick="goBack()">← Back</button>`:''}
+    ${!isLast?`<button class="btn btn-next" onclick="goNext()">Next →</button>`:`<button class="btn btn-next btn-submit" onclick="showResults()">Submit</button>`}
+  </div>`;
+
+  document.getElementById('view').innerHTML=`
+  <div class="top-bar">
+    <div class="top-row">
+      <span class="quiz-title">K-TET 2025 · Cat III Part I</span>
+      <span class="q-badge">Q ${cur+1} / ${Q.length}</span>
+    </div>
+    <div class="top-row" style="margin-bottom:8px">
+      <div class="timer-pill"><i class="ti ti-clock" aria-hidden="true" style="font-size:15px;color:#CECBF6"></i><span class="timer-txt" id="tmr">1:00</span></div>
+      <span style="font-size:11px;color:#CECBF6">1 mark each</span>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:${pct}%"></div></div>
+  </div>
+  <div class="q-card">
+    <div class="q-num">Question ${cur+1}</div>
+    <div class="q-text" style="margin-top:6px">${q.q}</div>
+  </div>
+  <div class="opts">${optsHtml}</div>
+  ${expHtml}
+  ${navHtml}`;
+  updTimer();
+}
+
+function pick(i){
+  if(answered[cur])return;
+  ans[cur]=i;answered[cur]=true;
+  clearInterval(tmr);
+  render();
+  startTimerAfterAnswer();
+}
+function startTimerAfterAnswer(){
+  clearInterval(tmr);tLeft=8;
+  tmr=setInterval(()=>{tLeft--;if(tLeft<=0){clearInterval(tmr);}},1000);
+}
+function goNext(){clearInterval(tmr);if(cur<Q.length-1){cur++;render();}}
+function goBack(){clearInterval(tmr);if(cur>0){cur--;render();}}
+
+function showResults(){
+  clearInterval(tmr);
+  let c=0,w=0,s=0;
+  ans.forEach((a,i)=>{if(a===-1)s++;else if(a===Q[i].a)c++;else w++;});
+  const pct=Math.round((c/Q.length)*100);
+  const grade=pct>=80?'Excellent!':pct>=60?'Good effort!':pct>=40?'Keep practising':'Keep going!';
+  let rev='';
+  Q.forEach((q,i)=>{
+    const ua=ans[i],isC=ua===q.a,isS=ua===-1;
+    const rc=isS?'rs':isC?'rc':'rw';
+    const bl=isS?'Skipped':isC?'Correct':'Wrong';
+    rev+=`<div class="r-card ${rc}">
+      <div class="r-head"><span class="r-badge ${rc}">${bl}</span><span class="r-qnum">Q${i+1}</span></div>
+      <div class="r-qtxt">${q.q}</div>
+      ${!isS&&!isC?`<div class="r-ans wrong">Your answer: ${KEYS[ua]}. ${q.o[ua]}</div>`:''}
+      <div class="r-ans correct">Correct: ${KEYS[q.a]}. ${q.o[q.a]}</div>
+      <div class="r-exp">${q.e}</div>
+    </div>`;
+  });
+  document.getElementById('view').innerHTML=`
+  <div class="result-top">
+    <div class="score-ring"><span class="score-big">${c}</span><span class="score-sub">/ ${Q.length}</span></div>
+    <div class="result-label">${grade}</div>
+    <div class="result-sub">${pct}% · ${c} correct out of ${Q.length}</div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-c green"><div class="stat-n">${c}</div><div class="stat-l">Correct</div></div>
+    <div class="stat-c red"><div class="stat-n">${w}</div><div class="stat-l">Wrong</div></div>
+    <div class="stat-c gray"><div class="stat-n">${s}</div><div class="stat-l">Skipped</div></div>
+  </div>
+  <div class="review-title">Full review</div>
+  ${rev}
+  <button class="restart-btn" onclick="restartQuiz()"><i class="ti ti-refresh" aria-hidden="true" style="font-size:15px;vertical-align:-2px;margin-right:6px"></i>Restart quiz</button>`;
+}
+
+function restartQuiz(){cur=0;ans=new Array(Q.length).fill(-1);answered=new Array(Q.length).fill(false);render();}
+render();
+</script>
